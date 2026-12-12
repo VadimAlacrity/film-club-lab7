@@ -1,0 +1,13 @@
+{
+  "name": "film-club-lab7",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {"node": ">=22"},
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test api.test.mjs",
+    "check": "node --check api.mjs && node --check app.mjs && node --check build.mjs && node --check api.test.mjs",
+    "dev": "node build.mjs --serve"
+  }
+}

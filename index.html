@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Голосование киноклуба</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <p class="brand">Киноклуб</p>
+      <h1>Что посмотрим?</h1>
+      <p class="intro">Предложите фильм и проголосуйте за следующий показ.</p>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="panel connection" aria-labelledby="connection-title">
+      <h2 id="connection-title">Подключение к серверу</h2>
+      <form id="connection">
+        <label for="server">Адрес сервера<input id="server" name="server" placeholder="http://127.0.0.1:8000" spellcheck="false" required></label>
+        <button>Подключиться</button>
+      </form>
+      <p id="connection-status" role="status">Введите адрес запущенного сервера киноклуба.</p>
+    </section>
+    <div class="workspace">
+      <section class="panel" aria-labelledby="vote-title">
+        <h2 id="vote-title">Голосование</h2>
+        <form id="proposal"><fieldset disabled>
+          <legend>Предложить фильм</legend>
+          <label for="title">Название<input id="title" name="title" maxlength="120" required></label>
+          <button>Добавить фильм</button>
+        </fieldset></form>
+        <form id="vote"><fieldset disabled>
+          <legend>Отдать голос</legend>
+          <label for="voter">Имя участника<input id="voter" name="voter" maxlength="120" required></label>
+          <label for="film">Фильм<select id="film" name="film" required></select></label>
+          <button>Проголосовать</button>
+        </fieldset></form>
+        <p id="action-status" role="status"></p>
+      </section>
+      <section class="panel results" aria-labelledby="results-title">
+        <div class="section-head">
+          <h2 id="results-title">Рейтинг фильмов</h2>
+          <button id="refresh" type="button" class="secondary" disabled>Обновить</button>
+        </div>
+        <p id="empty">Подключитесь к серверу, чтобы увидеть рейтинг.</p>
+        <ol id="results"></ol>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
